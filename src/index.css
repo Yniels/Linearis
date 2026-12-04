@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --bg-canvas: #080C14;
+    --bg-surface: #0F1624;
+    --bg-inset: #0A0F1A;
+    --border-muted: #1E293B;
+    --accent-cyan: #22D3EE;
+    --accent-orchid: #C084FC;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --status-linear: #34D399;
+    --status-nonlinear: #FB7185;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deep Void Navy (#080C14) backdrop with subtle #111827 @ 40% grid overlay */
+.bg-drafting-grid {
+  background-color: #080C14;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(34, 211, 238, 0.08), transparent 38%),
+    radial-gradient(circle at 86% 10%, rgba(192, 132, 252, 0.09), transparent 40%),
+    linear-gradient(to right, rgba(17, 24, 39, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.4) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* Midnight Slate (#0F1624) card surface with Muted Steel (#1E293B) 1px solid border */
+.studio-surface {
+  background-color: #0F1624;
+  border: 1px solid #1E293B;
+  box-shadow:
+    0 1px 2px rgba(4, 7, 15, 0.6),
+    0 18px 40px -22px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.studio-surface-glow:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow:
+    0 0 24px -10px rgba(34, 211, 238, 0.22),
+    0 18px 40px -22px rgba(0, 0, 0, 0.85);
+}
+
+/* Focus-only cyan-to-orchid gradient border and subtle 20px glow on the main input bar */
+.input-focus-shell {
+  position: relative;
+  border-radius: 14px;
+  padding: 1px;
+  background: #1E293B;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-focus-shell:focus-within {
+  background: linear-gradient(135deg, #22D3EE 0%, #C084FC 100%);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+}
+
+/* Primary CTA Gradient: Electric Cyan to Bright Orchid with high-contrast #060911 text */
+.btn-primary-gradient {
+  background: linear-gradient(135deg, #22D3EE 0%, #D8B4FE 100%);
+  color: #060911;
+  box-shadow: 0 0 22px -6px rgba(34, 211, 238, 0.45);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-gradient:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 0 26px -4px rgba(192, 132, 252, 0.55);
+}
+
+.btn-primary-gradient:active {
+  transform: translateY(1px);
+}
+
+/* Crisp technical range slider */
+input[type='range'].linearis-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].linearis-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.35), rgba(192, 132, 252, 0.4));
+}
+
+input[type='range'].linearis-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #22D3EE, #C084FC);
+  border: 2px solid #080C14;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+  margin-top: -5px;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].linearis-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type='range'].linearis-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.35), rgba(192, 132, 252, 0.4));
+}
+
+input[type='range'].linearis-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #22D3EE, #C084FC);
+  border: 2px solid #080C14;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+/* KaTeX overflow safety */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  margin: 0.5rem 0 !important;
+}
+
+/* Native dark-mode app pane scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1E293B #080C14;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080C14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

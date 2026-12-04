@@ -1,0 +1,6 @@
+{
+  "name": "Linearis — Linear Transformation Solver & Visualizer",
+  "description": "Interactive linear transformation solver with step-by-step mathematical proofs, RREF derivation, kernel and range bases, eigen-analysis, and live 2D/3D geometric visualizations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
